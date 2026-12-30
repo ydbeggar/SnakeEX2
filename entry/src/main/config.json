@@ -1,10 +1,10 @@
 {
   "app": {
-    "bundleName": "com.liteharmony.snake",
-    "vendor": "liteharmony",
+    "bundleName": "com.tunshu.snakeex2",
+    "vendor": "tunshu",
     "version": {
-      "code": 1000,
-      "name": "1.0.0"
+      "code": 1100,
+      "name": "1.1.0"
     },
     "apiVersion": {
       "compatible": 40000010,

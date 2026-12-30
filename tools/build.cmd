@@ -1,6 +1,6 @@
 @echo off
 rem ===================================================================
-rem  LiteHarmonyBrowser one-click build entry
+rem  SnakeEX2 (TanChiShe EX2) one-click build entry
 rem
 rem  Runs tools\build.ps1 with -ExecutionPolicy Bypass so the default
 rem  Restricted policy does not block the unsigned script.

@@ -1,4 +1,4 @@
-<stack class="root" onswipe="onSwipe" ontouchstart="onTouchStart" ontouchend="onTouchEnd">
+<stack class="root">
   <stack class="stage" if="{{ready}}">
     <image class="board-bg" src="{{bgSrc}}"></image>
     <image class="block" for="{{(i, b) in blocks}}" src="{{b.src}}" style="left: {{b.left}}px; top: {{b.top}}px; width: {{b.size}}px; height: {{b.size}}px;"></image>
@@ -8,10 +8,7 @@
       <text class="banner-text">{{bannerText}}</text>
     </stack>
 
-    <stack class="pause-btn" onclick="onPauseTap">
-      <image class="pause-icon" src="/common/ic_pause.png"></image>
-    </stack>
-    <text class="game-title">轻鸿贪吃蛇</text>
+    <text class="game-title">贪吃蛇EX2</text>
     <stack class="score-chip">
       <text class="score-chip-text">{{topScore}}</text>
     </stack>
@@ -22,6 +19,16 @@
     <text class="hud-mode" if="{{!hasFx}}">{{modeText}}</text>
     <image class="fx-icon" if="{{hasFx}}" src="{{fxIcon}}"></image>
     <text class="hud-fx" if="{{hasFx}}">{{fxText}}</text>
+
+    <!-- 四边点击转向区：位于 HUD 之上、暂停/舌钮/浮层之下 -->
+    <div class="edge edge-top" ontouchstart="onTapUp" onclick="onTapUp"></div>
+    <div class="edge edge-bottom" ontouchstart="onTapDown" onclick="onTapDown"></div>
+    <div class="edge edge-left" ontouchstart="onTapLeft" onclick="onTapLeft"></div>
+    <div class="edge edge-right" ontouchstart="onTapRight" onclick="onTapRight"></div>
+
+    <stack class="pause-btn" onclick="onPauseTap">
+      <image class="pause-icon" src="/common/ic_pause.png"></image>
+    </stack>
     <stack class="tongue-btn" if="{{isExtreme}}" onclick="onTongue">
       <text class="tongue-text">舌</text>
       <text class="tongue-sub">前方一格</text>

@@ -5,7 +5,7 @@
             <stack class="hero-card">
                 <div class="hero-inner"></div>
                 <image class="hero-img" src="/common/hero.png"></image>
-                <text class="hero-title">贪吃蛇 EX2</text>
+                <text class="hero-title">贪吃蛇EX2</text>
             </stack>
             <stack class="play-btn" onclick="onPrimary">
                 <text class="play-label">{{startLabel}}</text>

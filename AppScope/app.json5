@@ -1,9 +1,9 @@
 {
   "app": {
-    "bundleName": "com.liteharmony.snake",
-    "vendor": "liteharmony",
-    "versionCode": 1000,
-    "versionName": "1.0.0",
+    "bundleName": "com.tunshu.snakeex2",
+    "vendor": "tunshu",
+    "versionCode": 1100,
+    "versionName": "1.1.0",
     "icon": "$media:app_icon",
     "label": "$string:app_name"
   }

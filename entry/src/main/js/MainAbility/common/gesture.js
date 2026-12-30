@@ -1,6 +1,6 @@
 /**
  * 手势事件解析（滑动转向 / 翻页 / 右滑返回）。
- * 通道与轻鸿浏览器真机结论一致：swipe 与 touchstart/touchend 双通道并用。
+ * 首页帮助翻页使用：swipe 与 touchstart/touchend 双通道并用（游戏内转向已改为四边点击，不再走手势）。
  * 游戏转向需要更灵敏，横向阈值降到 36px。
  */
 var MIN_DY = 24;

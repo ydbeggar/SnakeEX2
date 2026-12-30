@@ -149,18 +149,25 @@ Snake.tick(st);
 equal('move on 10th tick', st.snake[0].x, 11);
 equal('moves counter', st.moves, 1);
 
-/* 方向与反向保护 */
+/* 方向、反向保护与两步预排（四边点击允许快速连点两步） */
 st = Snake.create(0, -1, 0, 12);
 st.food = { x: 18, y: 16 };
 equal('opposite turn rejected', Snake.turn(st, Snake.L), false);
 equal('up turn accepted', Snake.turn(st, Snake.U), true);
-equal('second turn rejected while one is queued', Snake.turn(st, Snake.R), false);
+equal('duplicate up ignored (touchstart+click dedupe)', Snake.turn(st, Snake.U), false);
+equal('down opposite queued up rejected', Snake.turn(st, Snake.D), false);
+equal('right queued as second turn', Snake.turn(st, Snake.R), true);
+test('queue holds two turns', st.nextDir === Snake.U && st.nextDir2 === Snake.R);
+equal('queue full rejects third turn', Snake.turn(st, Snake.L), false);
 step(st);
 equal('head moved up to (10,8)', st.snake[0].x + ',' + st.snake[0].y, '10,8');
-equal('down turn rejected after up', Snake.turn(st, Snake.D), false);
-equal('left turn accepted after up', Snake.turn(st, Snake.L), true);
+equal('second queued turn promoted to nextDir', st.nextDir, Snake.R);
+equal('promoted queue second slot cleared', st.nextDir2, 0);
 step(st);
-equal('head moved left to (9,8)', st.snake[0].x + ',' + st.snake[0].y, '9,8');
+equal('head moved right to (11,8)', st.snake[0].x + ',' + st.snake[0].y, '11,8');
+test('queue emptied after two steps', st.nextDir === 0 && st.nextDir2 === 0);
+equal('same direction ignored after queue empty', Snake.turn(st, Snake.R), false);
+equal('opposite direction rejected after queue empty', Snake.turn(st, Snake.L), false);
 
 /* 边界隧道穿行 */
 st = Snake.create(0, -1, 0, 13);
@@ -609,6 +616,22 @@ const fitFood = game.sprites.filter(function (s) { return s.src === '/common/f_i
 equal('FIT game food sprite', fitFood && fitFood.src, '/common/f_i42.png');
 equal('FIT game food size 24', fitFood && fitFood.size, 24);
 equal('FIT game no tongue button in classic', game.isExtreme, false);
+
+/* 四边点击转向：touchstart + click 双通道去重、两步预排、不触发整页重绘 */
+const fitInitialSprites = game.sprites;
+test('FIT game exposes four edge tap handlers', ['onTapUp', 'onTapDown', 'onTapLeft', 'onTapRight'].every(function (k) { return typeof game[k] === 'function'; }));
+game.onTapUp();
+test('FIT tap up queues up turn', game._st.nextDir === Snake.U && game._st.nextDir2 === 0);
+test('FIT tap turn does not rebuild sprites (fast response)', game.sprites === fitInitialSprites);
+game.onTapUp();
+test('FIT duplicate tap ignored (touchstart+click dedupe)', game._st.nextDir === Snake.U && game._st.nextDir2 === 0);
+game.onTapRight();
+test('FIT second quick tap queued', game._st.nextDir === Snake.U && game._st.nextDir2 === Snake.R);
+game.onTapDown();
+test('FIT third tap rejected while queue full', game._st.nextDir === Snake.U && game._st.nextDir2 === Snake.R);
+game._st.nextDir = 0;
+game._st.nextDir2 = 0;
+
 for (let i = 0; i < 10; i += 1) { game.onTimerTick(); }
 equal('FIT game after 10 ticks: head moved', game._st.snake[0].x, 11);
 equal('FIT game head sprite position after move', game.sprites[game.sprites.length - 1].left, 15 + 11 * 18 - 4);
@@ -618,6 +641,8 @@ equal('FIT game pause overlay visible', game.showPause, true);
 test('FIT game pause writes save', typeof storageData.sn_save === 'string' && storageData.sn_save.length > 0 && storageData.sn_save.length < 124);
 test('FIT game pause subtitle', game.pauseSub.indexOf('经典 · 速度 1') === 0);
 equal('FIT game paused tick is ignored', (function () { const x = game._st.snake[0].x; game.onTimerTick(); return game._st.snake[0].x === x; })(), true);
+game.onTapLeft();
+test('FIT game paused tap turn ignored', game._st.nextDir === 0 && game._st.nextDir2 === 0);
 game.onResume();
 equal('FIT game resume hides overlay', game.showPause, false);
 game.stopTimer();
@@ -711,9 +736,64 @@ for (let i = 0; i < 16; i += 1) { gameR.onTimerTick(); }
 equal('ROUND game speed2 (moveEvery8) moved twice after 16 ticks', gameR._st.snake[0].x, 12);
 equal('ROUND game head sprite position', gameR.sprites[gameR.sprites.length - 1].left, 65 + 12 * 16 - 4);
 gameR.stopTimer();
+test('ROUND game exposes four edge tap handlers', ['onTapUp', 'onTapDown', 'onTapLeft', 'onTapRight'].every(function (k) { return typeof gameR[k] === 'function'; }));
+gameR.onTapDown();
+test('ROUND tap down queues down turn', gameR._st.nextDir === Snake.D && gameR._st.nextDir2 === 0);
+gameR._st.nextDir = 0;
 gameR.onBackHome();
 equal('ROUND game back home targets round home', routerHistory[routerHistory.length - 1], 'pages/index_r/index_r');
 gameR.clearBanner();
+clearStorage();
+
+/* ---------------- 自调度循环 / 平滑插值 / 影子缓存 ---------------- */
+clearStorage();
+Layout._reset();
+deviceHandler = function (options) { options.success({ windowWidth: 408, windowHeight: 480, screenShape: 'rect', model: 'FIT 5 Pro' }); };
+Layout.init(function () {});
+storageData.sn_prefs = '1|0|-1|0';
+storageData.sn_go = 'new';
+const perfGame = instantiatePage('entry/src/main/js/MainAbility/pages/game/game.js');
+perfGame.onInit();
+const perfHeadStart = 15 + 10 * 18 - 4;
+const perfHeadEnd = 15 + 11 * 18 - 4;
+perfGame.onFrame(1000);
+test('first frame primes clock without moving', perfGame._st.snake[0].x === 10 && perfGame._anim === null);
+for (let i = 1; i <= 10; i += 1) { perfGame.onFrame(1000 + 66 * i); }
+equal('framed ticks move snake after 10 ticks', perfGame._st.snake[0].x, 11);
+test('move starts animation snapshot from previous head',
+  !!perfGame._anim && perfGame._anim.from[0].x === 10 && perfGame._anim.start === 1660 && perfGame._anim.dur === 660);
+equal('animation p=0 keeps head at old cell', perfGame.sprites[perfGame.sprites.length - 1].left, perfHeadStart);
+perfGame.onFrame(1693);
+equal('animation mid-frame head interpolated 1px', perfGame.sprites[perfGame.sprites.length - 1].left, perfHeadStart + 1);
+equal('logical head already at new cell', perfGame._st.snake[0].x, 11);
+test('animation still active mid-move', !!perfGame._anim && perfGame._anim.from[0].x === 10);
+perfGame.renderSpritesAt(1660 + 660);
+equal('animation end reaches final cell', perfGame.sprites[perfGame.sprites.length - 1].left, perfHeadEnd);
+equal('animation cleared when finished', perfGame._anim, null);
+const perfSpritesRef = perfGame.sprites;
+perfGame.renderAll();
+test('unchanged renderAll reuses sprite array (shadow cache)', perfGame.sprites === perfSpritesRef);
+perfGame._set('scoreText', perfGame.scoreText);
+test('shadow cache records scalar value', perfGame._shadow.scoreText === perfGame.scoreText);
+perfGame._tk = Date.now() - 10;
+const waitShort = perfGame._wait();
+test('wait compensates elapsed work toward 33ms step', waitShort >= 18 && waitShort <= 27);
+perfGame._tk = Date.now() - 100;
+equal('wait clamps to zero when frame overran', perfGame._wait(), 0);
+perfGame._active = true;
+perfGame._gone = false;
+perfGame.startTimer();
+test('startTimer schedules self-driven loop', !!perfGame._loop);
+perfGame.stopTimer();
+equal('stopTimer clears pending loop', perfGame._loop, 0);
+perfGame._active = true;
+perfGame._loop = 999999;
+perfGame.onHide();
+test('onHide stops loop and clears active flag', perfGame._loop === 0 && perfGame._active === false);
+perfGame._active = true;
+perfGame.onDestroy();
+test('onDestroy marks gone and stops loop', perfGame._gone === true && perfGame._loop === 0);
+perfGame.clearBanner();
 clearStorage();
 
 /* ---------------- HML / CSS / 资源完整性 ---------------- */
@@ -724,18 +804,75 @@ function readText(rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); }
   });
 });
 const homeHml = readText('entry/src/main/js/MainAbility/pages/index/index.hml');
-test('home HML has hero title 贪吃蛇 EX2', homeHml.indexOf('贪吃蛇 EX2') >= 0);
+test('home HML has hero title 贪吃蛇EX2', homeHml.indexOf('贪吃蛇EX2') >= 0 && homeHml.indexOf('轻鸿贪吃蛇') < 0);
 test('home HML has four view states', ['showHome', 'showSettings', 'showScores', 'showHelp'].every(function (k) { return homeHml.indexOf('{{' + k + '}}') >= 0; }));
 test('home HML binds computed card geometry', homeHml.indexOf('left: {{item.x}}px; width: {{item.w}}px;') >= 0);
+const roundHomeHml = readText('entry/src/main/js/MainAbility/pages/index_r/index_r.hml');
+test('round home HML has hero title 贪吃蛇EX2', roundHomeHml.indexOf('贪吃蛇EX2') >= 0 && roundHomeHml.indexOf('轻鸿贪吃蛇') < 0);
 const gameHml = readText('entry/src/main/js/MainAbility/pages/game/game.hml');
 test('game HML has board/blocks/sprites/dark', ['board-bg', 'blocks', 'sprites', 'dark-cover'].every(function (k) { return gameHml.indexOf(k) >= 0; }));
+test('game HML title is 贪吃蛇EX2', gameHml.indexOf('贪吃蛇EX2') >= 0 && gameHml.indexOf('轻鸿') < 0);
 test('game HML has pause and over overlays', ['showPause', 'showOver', 'onResume', 'onRestart', 'onBackHome', 'onPauseTap', 'onTongue'].every(function (k) { return gameHml.indexOf(k) >= 0; }));
 test('game HML banner switched by boolean flag', gameHml.indexOf('if="{{hasBanner}}"') >= 0 && gameHml.indexOf('{{bannerText}}') >= 0 && gameHml.indexOf('if="{{bannerText}}"') < 0);
+test('game HML removed legacy swipe/touch gesture handlers',
+  gameHml.indexOf('onswipe') < 0 && gameHml.indexOf('onSwipe') < 0 && gameHml.indexOf('onTouchStart') < 0 && gameHml.indexOf('onTouchEnd') < 0);
+const edgeDefs = [
+  ['edge-top', 'onTapUp'],
+  ['edge-bottom', 'onTapDown'],
+  ['edge-left', 'onTapLeft'],
+  ['edge-right', 'onTapRight']
+];
+test('game HML has four edge tap zones with touchstart+click',
+  edgeDefs.every(function (e) {
+    return gameHml.indexOf('<div class="edge ' + e[0] + '" ontouchstart="' + e[1] + '" onclick="' + e[1] + '"></div>') >= 0;
+  }));
+test('game HML edge zones sit above sprites and below buttons/overlays',
+  gameHml.indexOf('edge edge-top') > gameHml.indexOf('class="sprites"') &&
+  gameHml.indexOf('edge edge-top') < gameHml.indexOf('class="pause-btn"') &&
+  gameHml.indexOf('edge edge-top') < gameHml.indexOf('class="tongue-btn"') &&
+  gameHml.indexOf('class="pause-btn"') < gameHml.indexOf('if="{{showPause}}"') &&
+  gameHml.indexOf('class="tongue-btn"') < gameHml.indexOf('if="{{showPause}}"'));
 test('round game HML identical structure', readText('entry/src/main/js/MainAbility/pages/game_r/game_r.hml') === gameHml);
 const fitCss = readText('entry/src/main/js/MainAbility/pages/game/game.css');
 test('FIT CSS board at 15,64 378x324', fitCss.indexOf('left: 15px; top: 64px; width: 378px; height: 324px;') >= 0);
+test('FIT CSS four edge tap zones geometry',
+  fitCss.indexOf('.edge-top { left: 0px; top: 0px; width: 408px; height: 64px; }') >= 0 &&
+  fitCss.indexOf('.edge-bottom { left: 0px; top: 388px; width: 408px; height: 92px; }') >= 0 &&
+  fitCss.indexOf('.edge-left { left: 0px; top: 64px; width: 64px; height: 324px; }') >= 0 &&
+  fitCss.indexOf('.edge-right { left: 344px; top: 64px; width: 64px; height: 324px; }') >= 0);
 const roundCss = readText('entry/src/main/js/MainAbility/pages/game_r/game_r.css');
 test('ROUND CSS board at 65,82 336x288', roundCss.indexOf('left: 65px; top: 82px; width: 336px; height: 288px;') >= 0);
+test('ROUND CSS four edge tap zones geometry',
+  roundCss.indexOf('.edge-top { left: 0px; top: 0px; width: 466px; height: 82px; }') >= 0 &&
+  roundCss.indexOf('.edge-bottom { left: 0px; top: 370px; width: 466px; height: 96px; }') >= 0 &&
+  roundCss.indexOf('.edge-left { left: 0px; top: 82px; width: 90px; height: 288px; }') >= 0 &&
+  roundCss.indexOf('.edge-right { left: 376px; top: 82px; width: 90px; height: 288px; }') >= 0);
+equal('help page 2 renamed to edge tap control', Content.HELP[1].title, '边缘点击');
+test('help page 2 describes four-edge tapping and no swipe text',
+  Content.HELP[1].lines.join('').indexOf('四边区域点击') >= 0 &&
+  Content.HELP[1].lines.join('').indexOf('快速连点两下') >= 0 &&
+  Content.HELP[1].lines.join('').indexOf('滑动') < 0);
+
+/* 独立品牌与包信息 */
+const appMeta = readText('AppScope/app.json5');
+test('app metadata is independent 贪吃蛇EX2 1.1.0(1100)',
+  appMeta.indexOf('"bundleName": "com.tunshu.snakeex2"') >= 0 &&
+  appMeta.indexOf('"vendor": "tunshu"') >= 0 &&
+  appMeta.indexOf('"versionCode": 1100') >= 0 &&
+  appMeta.indexOf('"versionName": "1.1.0"') >= 0);
+const cfgText = readText('entry/src/main/config.json');
+test('config bundle/vendor/version align without liteharmony',
+  cfgText.indexOf('"bundleName": "com.tunshu.snakeex2"') >= 0 &&
+  cfgText.indexOf('"vendor": "tunshu"') >= 0 &&
+  cfgText.indexOf('"code": 1100') >= 0 &&
+  cfgText.indexOf('"name": "1.1.0"') >= 0 &&
+  cfgText.indexOf('liteharmony') < 0);
+const entryStrings = readText('entry/src/main/resources/base/element/string.json');
+const appStrings = readText('AppScope/res/element/string.json');
+test('entry labels are 贪吃蛇EX2 with no old brand',
+  entryStrings.indexOf('"value": "贪吃蛇EX2"') >= 0 &&
+  entryStrings.indexOf('轻鸿') < 0);
+test('app scope label is 贪吃蛇EX2', appStrings.indexOf('"value": "贪吃蛇EX2"') >= 0 && appStrings.indexOf('轻鸿') < 0);
 const fitHomeCss = readText('entry/src/main/js/MainAbility/pages/index/index.css');
 test('FIT home CSS 408x480', fitHomeCss.indexOf('width: 408px; height: 480px;') >= 0);
 const roundHomeCss = readText('entry/src/main/js/MainAbility/pages/index_r/index_r.css');

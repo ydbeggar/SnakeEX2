@@ -184,7 +184,7 @@ if ($null -ne $indexBytes) {
 
 $versionName = $config.app.version.name
 $versionCode = $config.app.version.code
-$baseName = "轻鸿贪吃蛇-v$versionName-unsigned-final"
+$baseName = "贪吃蛇EX2-v$versionName-unsigned-final"
 
 # ------------------------------------------------------------- 写补丁后的 hap
 $hapOut = Join-Path $outPath "$baseName.hap"

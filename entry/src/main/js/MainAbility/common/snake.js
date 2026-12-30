@@ -1,5 +1,5 @@
 /**
- * 轻鸿贪吃蛇 · 规则引擎（纯 ES5，零正则字面量，可在 Node 中直接测试）
+ * 贪吃蛇EX2 · 规则引擎（纯 ES5，零正则字面量，可在 Node 中直接测试）
  *
  * 规则还原自原版 Snake EX2（b.java）：
  *  - 21×18 格，边界可穿行（隧道），迷宫墙按格阻挡；初始蛇长 6、头朝右（10,9）
@@ -360,6 +360,7 @@ function resetSnake(st) {
   }
   st.snake = list;
   st.nextDir = 0;
+  st.nextDir2 = 0;
   st.grow = 0;
   st.tongue = 0;
   st.eatFlash = 0;
@@ -686,6 +687,7 @@ function collectAt(st, x, y, res, allowExit) {
     st.status = 'exiting';
     st.exitTicks = 0;
     st.nextDir = 0;
+    st.nextDir2 = 0;
     res.events.push('levelclear');
   }
 }
@@ -792,10 +794,18 @@ function tick(st) {
   var ef = st.effect;
   var head = st.snake[0];
   var dir = head.dir;
-  if (st.nextDir && st.nextDir !== opposite(dir)) {
-    dir = st.nextDir;
-  }
+  var q1 = st.nextDir;
+  var q2 = st.nextDir2;
   st.nextDir = 0;
+  st.nextDir2 = 0;
+  if (q1 && q1 !== opposite(dir)) {
+    dir = q1;
+    if (q2 && q2 !== opposite(dir)) {
+      st.nextDir = q2;
+    }
+  } else if (q2 && q2 !== opposite(dir)) {
+    dir = q2;
+  }
 
   /* 效果 6：每步缩短 1 节（原版最多缩到 3 节；若本步同时增长会抵消） */
   if (ef && ef.id === 6 && st.snake.length > 3) {
@@ -917,16 +927,27 @@ function turn(st, dir) {
   if (dir !== U && dir !== L && dir !== D && dir !== R) {
     return false;
   }
-  var headDir = st.snake[0].dir;
-  if (dir === opposite(headDir)) {
-    return false;
-  }
-  /* 每个移动节拍只接受一次转向，避免连续两次滑动在一步内互相覆盖 */
+  /* 以“当前方向 + 已排队方向”的末态为基准：同向忽略、反向拒绝 */
+  var last = st.snake[0].dir;
   if (st.nextDir) {
+    last = st.nextDir;
+  }
+  if (st.nextDir2) {
+    last = st.nextDir2;
+  }
+  if (dir === last || dir === opposite(last)) {
     return false;
   }
-  st.nextDir = dir;
-  return true;
+  /* 每个移动节拍最多预排两步转向，连点不丢；同一次点击的 touchstart/click 由同向忽略去重 */
+  if (!st.nextDir) {
+    st.nextDir = dir;
+    return true;
+  }
+  if (!st.nextDir2) {
+    st.nextDir2 = dir;
+    return true;
+  }
+  return false;
 }
 
 function useTongue(st) {
@@ -1244,6 +1265,7 @@ function unpack(str, rng) {
   st.status = 'running';
   st.snake = snake;
   st.nextDir = 0;
+  st.nextDir2 = 0;
   st.grow = 0;
   st.tongue = 0;
   st.eatFlash = 0;

@@ -1,8 +1,8 @@
 export default {
   onCreate() {
-    console.info('LiteHarmonySnake: created');
+    console.info('SnakeEX2: created');
   },
   onDestroy() {
-    console.info('LiteHarmonySnake: destroyed');
+    console.info('SnakeEX2: destroyed');
   }
 };

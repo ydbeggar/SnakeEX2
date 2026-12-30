@@ -22,7 +22,7 @@ if ([string]::IsNullOrWhiteSpace($Hap)) {
   $cfgPath = Join-Path $root "entry\src\main\config.json"
   $cfgText = Get-Content -Raw -Encoding UTF8 $cfgPath
   if ($cfgText -match '"name"\s*:\s*"([^"]+)"') { $vn = $Matches[1] } else { $vn = "unknown" }
-  $Hap = "dist\unsigned\轻鸿贪吃蛇-v$vn-unsigned-final.hap"
+  $Hap = "dist\unsigned\贪吃蛇EX2-v$vn-unsigned-final.hap"
 }
 
 $hapPath = if ([System.IO.Path]::IsPathRooted($Hap)) { $Hap } else { Join-Path $root $Hap }
@@ -114,8 +114,8 @@ try {
       Write-Host "distroFilter 应仅适配 408x480 与 466x466（rect/circle）" -ForegroundColor Red
       $fail += 1
     }
-    if ([string]$pkgCfg.app.bundleName -ne 'com.liteharmony.snake') {
-      Write-Host "bundleName 应为 com.liteharmony.snake，实际 $($pkgCfg.app.bundleName)" -ForegroundColor Red
+    if ([string]$pkgCfg.app.bundleName -ne 'com.tunshu.snakeex2') {
+      Write-Host "bundleName 应为 com.tunshu.snakeex2，实际 $($pkgCfg.app.bundleName)" -ForegroundColor Red
       $fail += 1
     }
     if ($pkgCfg.module.reqPermissions) {

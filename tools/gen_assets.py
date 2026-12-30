@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Generate super-resolved sprites/backgrounds/UI images for LiteHarmonySnake.
+"""Generate super-resolved sprites/backgrounds/UI images for SnakeEX2 (贪吃蛇EX2).
 
 Source: original Snake EX2 (Nokia) resource dump in ../轻鸿蒙开发/SnakeEX-逆向分析.
 All runtime PNGs are written to entry/src/main/js/MainAbility/common/.
@@ -410,7 +410,7 @@ def make_app_icons():
     mask = Image.new("L", (S, S), 0)
     ImageDraw.Draw(mask).ellipse((8, 8, S - 8, S - 8), fill=255)
     canvas.putalpha(mask)
-    desktop_icon = os.path.join(DOCS_ROOT, "轻鸿蒙开发", "交付-轻鸿贪吃蛇-v1.0.0", "应用图标.png")
+    desktop_icon = os.path.join(DOCS_ROOT, "轻鸿蒙开发", "交付-贪吃蛇EX2-v1.1.0", "应用图标.png")
     # release icon is saved next to deliverables later; keep canonical copy in frames/
     canvas.save(os.path.join(PROJ, "frames", "app_icon_1024.png"), optimize=True)
     for name, sz in [

@@ -5,6 +5,13 @@
 .dark-cover { position: absolute; left: 65px; top: 82px; width: 336px; height: 288px; background-color: #050B07; }
 .sp { position: absolute; }
 
+/* 四边点击转向区：上 82px、下 96px、左右各 90px，中间为无操作区 */
+.edge { position: absolute; }
+.edge-top { left: 0px; top: 0px; width: 466px; height: 82px; }
+.edge-bottom { left: 0px; top: 370px; width: 466px; height: 96px; }
+.edge-left { left: 0px; top: 82px; width: 90px; height: 288px; }
+.edge-right { left: 376px; top: 82px; width: 90px; height: 288px; }
+
 .banner { position: absolute; left: 118px; top: 88px; width: 230px; height: 30px; border-radius: 15px; background-color: #264A1A; border: 2px solid #C4A45E; }
 .banner-text { position: absolute; left: 0px; top: 2px; width: 226px; height: 22px; font-size: 18px; line-height: 22px; font-weight: bold; color: #F5EBD3; text-align: center; }
 
