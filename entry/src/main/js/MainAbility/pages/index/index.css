@@ -1,0 +1,60 @@
+.root { width: 408px; height: 480px; background-color: #0E1A10; }
+.stage { width: 408px; height: 480px; }
+.view { width: 408px; height: 480px; background-color: #0E1A10; }
+
+/* ---------- 首页 ---------- */
+.blob-a { position: absolute; left: 222px; top: -96px; width: 260px; height: 260px; border-radius: 130px; background-color: #13271A; }
+.blob-b { position: absolute; left: -92px; top: 336px; width: 212px; height: 212px; border-radius: 106px; background-color: #112217; }
+.hero-card { position: absolute; left: 104px; top: 16px; width: 200px; height: 174px; border-radius: 30px; background-color: #EEDDBB; }
+.hero-inner { position: absolute; left: 8px; top: 8px; width: 180px; height: 154px; border-radius: 24px; border: 2px solid #C4A45E; background-color: transparent; }
+.hero-img { position: absolute; left: 33px; top: 8px; width: 134px; height: 120px; }
+.hero-title { position: absolute; left: 0px; top: 131px; width: 200px; height: 32px; font-size: 27px; line-height: 32px; font-weight: bold; color: #264A1A; text-align: center; }
+.play-btn { position: absolute; left: 28px; top: 204px; width: 352px; height: 86px; border-radius: 43px; background-color: #58B830; border: 2px solid #A7E37B; }
+.play-label { position: absolute; left: 0px; top: 9px; width: 348px; height: 40px; font-size: 32px; line-height: 40px; font-weight: bold; color: #FFFFFF; text-align: center; }
+.play-sub { position: absolute; left: 0px; top: 51px; width: 348px; height: 24px; font-size: 18px; line-height: 24px; color: #E7F7D0; text-align: center; }
+.card { position: absolute; top: 318px; height: 92px; border-radius: 24px; background-color: #182C1C; border: 1px solid #345432; }
+.card-icon { position: absolute; top: 10px; width: 32px; height: 32px; }
+.card-label { position: absolute; left: 0px; top: 52px; height: 30px; font-size: 24px; line-height: 30px; color: #F5EBD3; text-align: center; }
+
+/* ---------- 通用返回 / 子页标题 ---------- */
+.back-btn { position: absolute; left: 16px; top: 14px; width: 56px; height: 56px; border-radius: 28px; background-color: #1B3220; }
+.back-icon { position: absolute; left: 16px; top: 16px; width: 24px; height: 24px; }
+.sub-title { position: absolute; left: 84px; top: 18px; width: 230px; height: 44px; font-size: 32px; line-height: 44px; font-weight: bold; color: #F5EBD3; text-align: left; }
+
+/* ---------- 设置 ---------- */
+.row { position: absolute; left: 28px; width: 352px; height: 52px; border-radius: 22px; background-color: #182C1C; border: 1px solid #2E4A2E; }
+.row0 { top: 82px; }
+.row1 { top: 136px; }
+.row2 { top: 190px; }
+.row3 { top: 244px; }
+.row-label { position: absolute; left: 20px; top: 12px; width: 160px; height: 28px; font-size: 23px; line-height: 28px; color: #CFD8C4; text-align: left; }
+.row-value { position: absolute; left: 174px; top: 12px; width: 156px; height: 28px; font-size: 23px; line-height: 28px; color: #F4BE48; text-align: right; }
+.green-btn { position: absolute; border-radius: 30px; background-color: #58B830; }
+.help-btn { left: 28px; top: 308px; width: 352px; height: 58px; }
+.green-btn-text { position: absolute; left: 0px; top: 13px; width: 352px; height: 32px; font-size: 27px; line-height: 32px; font-weight: bold; color: #FFFFFF; text-align: center; }
+.clear-btn { position: absolute; left: 28px; top: 376px; width: 352px; height: 46px; border-radius: 23px; background-color: #2A1D19; border: 1px solid #5C3A2E; }
+.clear-text { position: absolute; left: 0px; top: 11px; width: 350px; height: 24px; font-size: 22px; line-height: 24px; color: #FFB4A0; text-align: center; }
+.note { position: absolute; left: 28px; top: 432px; width: 352px; height: 24px; font-size: 17px; line-height: 24px; color: #F4BE48; text-align: center; }
+.note-dim { font-size: 15px; color: #7D8F78; }
+
+/* ---------- 最高分 ---------- */
+.score-trophy { position: absolute; left: 158px; top: 68px; width: 92px; height: 102px; }
+.score-card { position: absolute; left: 28px; width: 352px; height: 118px; border-radius: 26px; background-color: #182C1C; border: 1px solid #345432; }
+.score-card-1 { top: 178px; }
+.score-card-2 { top: 308px; }
+.score-mode { position: absolute; left: 24px; top: 12px; width: 200px; height: 32px; font-size: 27px; line-height: 32px; font-weight: bold; color: #A8D48A; text-align: left; }
+.score-k { position: absolute; height: 22px; font-size: 18px; line-height: 22px; color: #8FA688; text-align: left; }
+.score-k1 { left: 24px; top: 52px; width: 150px; }
+.score-k2 { left: 188px; top: 52px; width: 150px; }
+.score-v { position: absolute; height: 38px; font-size: 34px; line-height: 38px; font-weight: bold; color: #F5EBD3; text-align: left; }
+.score-v1 { left: 24px; top: 74px; width: 150px; }
+.score-v2 { left: 188px; top: 74px; width: 150px; }
+
+/* ---------- 玩法说明 ---------- */
+.help-progress { position: absolute; left: 300px; top: 28px; width: 92px; height: 28px; font-size: 20px; line-height: 28px; color: #9BB595; text-align: right; }
+.help-img { position: absolute; left: 148px; top: 68px; width: 112px; height: 112px; }
+.help-title { position: absolute; left: 40px; top: 176px; width: 328px; height: 34px; font-size: 28px; line-height: 34px; font-weight: bold; color: #F5EBD3; text-align: center; }
+.help-line { position: absolute; left: 30px; width: 348px; height: 30px; font-size: 22px; line-height: 30px; color: #CFD8C4; text-align: center; }
+.help-btn-prev { position: absolute; left: 28px; top: 404px; width: 160px; height: 48px; border-radius: 24px; background-color: #1B3220; border: 1px solid #345432; }
+.help-btn-next { position: absolute; left: 220px; top: 404px; width: 160px; height: 48px; border-radius: 24px; background-color: #1B3220; border: 1px solid #345432; }
+.help-btn-text { position: absolute; left: 0px; top: 10px; width: 158px; height: 28px; font-size: 24px; line-height: 28px; color: #F5EBD3; text-align: center; }

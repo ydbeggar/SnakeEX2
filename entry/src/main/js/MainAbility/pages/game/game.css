@@ -1,0 +1,44 @@
+.root { width: 408px; height: 480px; background-color: #0E1A10; }
+.stage { width: 408px; height: 480px; background-color: #0E1A10; }
+.board-bg { position: absolute; left: 15px; top: 64px; width: 378px; height: 324px; }
+.block { position: absolute; }
+.dark-cover { position: absolute; left: 15px; top: 64px; width: 378px; height: 324px; background-color: #050B07; }
+.sp { position: absolute; }
+
+.banner { position: absolute; left: 66px; top: 70px; width: 276px; height: 34px; border-radius: 17px; background-color: #264A1A; border: 2px solid #C4A45E; }
+.banner-text { position: absolute; left: 0px; top: 2px; width: 272px; height: 26px; font-size: 20px; line-height: 26px; font-weight: bold; color: #F5EBD3; text-align: center; }
+
+.pause-btn { position: absolute; left: 10px; top: 5px; width: 52px; height: 52px; border-radius: 26px; background-color: #182C1C; border: 1px solid #345432; }
+.pause-icon { position: absolute; left: 14px; top: 14px; width: 24px; height: 24px; }
+.game-title { position: absolute; left: 72px; top: 10px; width: 170px; height: 36px; font-size: 24px; line-height: 36px; font-weight: bold; color: #F5EBD3; text-align: left; }
+.score-chip { position: absolute; left: 282px; top: 12px; width: 116px; height: 34px; border-radius: 17px; background-color: #182C1C; border: 1px solid #345432; }
+.score-chip-text { position: absolute; left: 0px; top: 4px; width: 114px; height: 24px; font-size: 21px; line-height: 24px; color: #F4BE48; text-align: center; }
+
+.hud-label { position: absolute; left: 28px; top: 391px; width: 100px; height: 20px; font-size: 16px; line-height: 20px; color: #8FA688; text-align: left; }
+.hud-score { position: absolute; left: 28px; top: 407px; width: 110px; height: 42px; font-size: 36px; line-height: 42px; font-weight: bold; color: #F5EBD3; text-align: left; }
+.hud-best { position: absolute; left: 140px; top: 391px; width: 160px; height: 24px; font-size: 19px; line-height: 24px; color: #CFD8C4; text-align: left; }
+.hud-mode { position: absolute; left: 140px; top: 419px; width: 176px; height: 26px; font-size: 19px; line-height: 26px; color: #F4BE48; text-align: left; }
+.fx-icon { position: absolute; left: 138px; top: 416px; width: 32px; height: 32px; }
+.hud-fx { position: absolute; left: 174px; top: 419px; width: 140px; height: 26px; font-size: 19px; line-height: 26px; color: #F4BE48; text-align: left; }
+
+.tongue-btn { position: absolute; left: 318px; top: 390px; width: 64px; height: 64px; border-radius: 32px; background-color: #58B830; border: 2px solid #A7E37B; }
+.tongue-text { position: absolute; left: 0px; top: 5px; width: 60px; height: 30px; font-size: 26px; line-height: 30px; font-weight: bold; color: #FFFFFF; text-align: center; }
+.tongue-sub { position: absolute; left: 0px; top: 37px; width: 60px; height: 14px; font-size: 10px; line-height: 14px; color: #E7F7D0; text-align: center; }
+
+.overlay { position: absolute; left: 0px; top: 0px; width: 408px; height: 480px; background-color: #0A140D; }
+.ov-title { position: absolute; left: 0px; top: 46px; width: 408px; height: 50px; font-size: 38px; line-height: 50px; font-weight: bold; color: #F5EBD3; text-align: center; }
+.ov-title-over { color: #FF9E8A; }
+.ov-sub { position: absolute; left: 24px; top: 104px; width: 360px; height: 30px; font-size: 22px; line-height: 30px; color: #CFD8C4; text-align: center; }
+.ov-record { position: absolute; left: 0px; top: 140px; width: 408px; height: 32px; font-size: 24px; line-height: 32px; font-weight: bold; color: #F4BE48; text-align: center; }
+.ov-hint { position: absolute; left: 24px; top: 414px; width: 360px; height: 24px; font-size: 16px; line-height: 24px; color: #7D8F78; text-align: center; }
+
+.btn-green { position: absolute; left: 48px; width: 312px; border-radius: 36px; background-color: #58B830; border: 2px solid #A7E37B; }
+.btn-outline { position: absolute; left: 48px; width: 312px; border-radius: 32px; background-color: #182C1C; border: 1px solid #345432; }
+.btn-text { position: absolute; left: 0px; top: 19px; width: 308px; height: 30px; font-size: 29px; line-height: 30px; font-weight: bold; color: #FFFFFF; text-align: center; }
+
+.btn-pause-resume { top: 164px; height: 72px; }
+.btn-pause-restart { top: 250px; height: 64px; }
+.btn-pause-home { top: 328px; height: 64px; }
+.btn-over-again { top: 190px; height: 72px; }
+.btn-over-home { top: 276px; height: 64px; }
+.btn-outline .btn-text { top: 15px; height: 28px; line-height: 28px; }

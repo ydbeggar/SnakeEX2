@@ -1,0 +1,93 @@
+<stack class="root" onswipe="onSwipe" ontouchstart="onTouchStart" ontouchend="onTouchEnd">
+    <stack class="stage" if="{{ready}}">
+        <!-- 首页 -->
+        <stack class="view" if="{{showHome}}">
+            <stack class="hero-card">
+                <div class="hero-inner"></div>
+                <image class="hero-img" src="/common/hero.png"></image>
+                <text class="hero-title">贪吃蛇 EX2</text>
+            </stack>
+            <stack class="play-btn" onclick="onPrimary">
+                <text class="play-label">{{startLabel}}</text>
+                <text class="play-sub">{{startSub}}</text>
+            </stack>
+            <stack class="card" for="{{(index, item) in cards}}" style="left: {{item.x}}px; width: {{item.w}}px;" onclick="onCard(index)">
+                <image class="card-icon" src="{{item.icon}}" style="left: {{item.ix}}px;"></image>
+                <text class="card-label" style="width: {{item.w}}px;">{{item.label}}</text>
+            </stack>
+        </stack>
+
+        <!-- 设置 -->
+        <stack class="view" if="{{showSettings}}">
+            <stack class="back-btn" onclick="backToHome">
+                <image class="back-icon" src="/common/ic_back.png"></image>
+            </stack>
+            <text class="sub-title">设置</text>
+            <stack class="row set-row row0" onclick="onMode">
+                <text class="row-label">模式</text>
+                <text class="row-value">{{setMode}}</text>
+            </stack>
+            <stack class="row set-row row1" onclick="onMaze">
+                <text class="row-label">迷宫</text>
+                <text class="row-value">{{setMaze}}</text>
+            </stack>
+            <stack class="row set-row row2" onclick="onSpeed">
+                <text class="row-label">速度</text>
+                <text class="row-value">{{setSpeed}}</text>
+            </stack>
+            <stack class="row set-row row3" onclick="onSound">
+                <text class="row-label">音效</text>
+                <text class="row-value">{{setSound}}</text>
+            </stack>
+            <stack class="green-btn help-btn" onclick="onHelpFromSettings">
+                <text class="green-btn-text">玩法说明</text>
+            </stack>
+            <stack class="clear-btn" onclick="onClearRecords">
+                <text class="clear-text">清除最高分与存档</text>
+            </stack>
+            <text class="note" if="{{tipText}}">{{tipText}}</text>
+            <text class="note note-dim" if="{{!tipText}}">音效开关仅保留原版设置位</text>
+        </stack>
+
+        <!-- 最高分 -->
+        <stack class="view" if="{{showScores}}">
+            <stack class="back-btn" onclick="backToHome">
+                <image class="back-icon" src="/common/ic_back.png"></image>
+            </stack>
+            <text class="sub-title">最高分</text>
+            <image class="score-trophy" src="/common/trophy.png"></image>
+            <stack class="score-card score-card-1">
+                <text class="score-mode">经典模式</text>
+                <text class="score-k score-k1">最高分</text>
+                <text class="score-v score-v1">{{scClassic}}</text>
+                <text class="score-k score-k2">最长身体</text>
+                <text class="score-v score-v2">{{scLen}}</text>
+            </stack>
+            <stack class="score-card score-card-2">
+                <text class="score-mode">极限模式</text>
+                <text class="score-k score-k1">最高分</text>
+                <text class="score-v score-v1">{{scExtreme}}</text>
+                <text class="score-k score-k2">最远关卡</text>
+                <text class="score-v score-v2">{{scLevel}}</text>
+            </stack>
+        </stack>
+
+        <!-- 玩法说明（原版 8 页主题，全中文） -->
+        <stack class="view" if="{{showHelp}}">
+            <stack class="back-btn" onclick="backToHome">
+                <image class="back-icon" src="/common/ic_back.png"></image>
+            </stack>
+            <text class="sub-title">玩法说明</text>
+            <text class="help-progress">{{helpPageText}}</text>
+            <image class="help-img" src="{{helpImg}}"></image>
+            <text class="help-title">{{helpTitle}}</text>
+            <text class="help-line" for="{{(index, row) in helpRows}}" style="top: {{row.top}}px;">{{row.text}}</text>
+            <stack class="help-btn-prev" onclick="onHelpPrev">
+                <text class="help-btn-text">{{helpPrevLabel}}</text>
+            </stack>
+            <stack class="help-btn-next" onclick="onHelpNext">
+                <text class="help-btn-text">{{helpNextLabel}}</text>
+            </stack>
+        </stack>
+    </stack>
+</stack>

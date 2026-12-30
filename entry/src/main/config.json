@@ -1,0 +1,66 @@
+{
+  "app": {
+    "bundleName": "com.liteharmony.snake",
+    "vendor": "liteharmony",
+    "version": {
+      "code": 1000,
+      "name": "1.0.0"
+    },
+    "apiVersion": {
+      "compatible": 40000010,
+      "target": 60100023,
+      "releaseType": "Release"
+    }
+  },
+  "deviceConfig": {
+    "default": {}
+  },
+  "module": {
+    "deviceType": [
+      "liteWearable"
+    ],
+    "distro": {
+      "deliveryWithInstall": true,
+      "moduleName": "entry",
+      "moduleType": "entry"
+    },
+    "distroFilter": {
+      "screenShape": {
+        "policy": "include",
+        "value": [
+          "rect",
+          "circle"
+        ]
+      },
+      "screenWindow": {
+        "policy": "include",
+        "value": [
+          "408*480",
+          "466*466"
+        ]
+      }
+    },
+    "abilities": [
+      {
+        "name": ".MainAbility",
+        "srcLanguage": "js",
+        "srcPath": "MainAbility",
+        "icon": "$media:icon",
+        "description": "$string:MainAbility_desc",
+        "label": "$string:MainAbility_label",
+        "type": "page"
+      }
+    ],
+    "js": [
+      {
+        "name": ".MainAbility",
+        "pages": [
+          "pages/index/index",
+          "pages/index_r/index_r",
+          "pages/game/game",
+          "pages/game_r/game_r"
+        ]
+      }
+    ]
+  }
+}

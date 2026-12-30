@@ -1,0 +1,23 @@
+# 构建产物与本地缓存
+/dist/
+/entry/build/
+/.hvigor/
+/.cache/
+/.idea/
+/file_system/
+/oh_modules/
+/node_modules/
+local.properties
+
+# 签名材料与本地临时文件
+/.sign/
+*.p12
+*.cer
+*.p7b
+*.csr
+*.jks
+*.keystore
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

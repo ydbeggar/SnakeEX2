@@ -1,0 +1,16 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#0E1A10"
+    },
+    {
+      "name": "page_bg",
+      "value": "#0E1A10"
+    },
+    {
+      "name": "page_fg",
+      "value": "#F5EBD3"
+    }
+  ]
+}

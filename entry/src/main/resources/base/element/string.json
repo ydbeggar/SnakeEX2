@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "MainAbility_desc",
+      "value": "经典贪吃蛇重制版"
+    },
+    {
+      "name": "MainAbility_label",
+      "value": "轻鸿贪吃蛇"
+    },
+    {
+      "name": "app_name",
+      "value": "轻鸿贪吃蛇"
+    },
+    {
+      "name": "app_desc",
+      "value": "经典与极限模式、奖励食物、十种道具、迷宫与高分挑战"
+    }
+  ]
+}

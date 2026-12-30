@@ -1,0 +1,57 @@
+<stack class="root" onswipe="onSwipe" ontouchstart="onTouchStart" ontouchend="onTouchEnd">
+  <stack class="stage" if="{{ready}}">
+    <image class="board-bg" src="{{bgSrc}}"></image>
+    <image class="block" for="{{(i, b) in blocks}}" src="{{b.src}}" style="left: {{b.left}}px; top: {{b.top}}px; width: {{b.size}}px; height: {{b.size}}px;"></image>
+    <div class="dark-cover" if="{{lightsOff}}"></div>
+    <image class="sp" for="{{(i, s) in sprites}}" src="{{s.src}}" style="left: {{s.left}}px; top: {{s.top}}px; width: {{s.size}}px; height: {{s.size}}px;"></image>
+    <stack class="banner" if="{{hasBanner}}">
+      <text class="banner-text">{{bannerText}}</text>
+    </stack>
+
+    <stack class="pause-btn" onclick="onPauseTap">
+      <image class="pause-icon" src="/common/ic_pause.png"></image>
+    </stack>
+    <text class="game-title">轻鸿贪吃蛇</text>
+    <stack class="score-chip">
+      <text class="score-chip-text">{{topScore}}</text>
+    </stack>
+
+    <text class="hud-label">得分</text>
+    <text class="hud-score">{{scoreText}}</text>
+    <text class="hud-best">{{bestText}}</text>
+    <text class="hud-mode" if="{{!hasFx}}">{{modeText}}</text>
+    <image class="fx-icon" if="{{hasFx}}" src="{{fxIcon}}"></image>
+    <text class="hud-fx" if="{{hasFx}}">{{fxText}}</text>
+    <stack class="tongue-btn" if="{{isExtreme}}" onclick="onTongue">
+      <text class="tongue-text">舌</text>
+      <text class="tongue-sub">前方一格</text>
+    </stack>
+
+    <stack class="overlay" if="{{showPause}}">
+      <text class="ov-title">已暂停</text>
+      <text class="ov-sub">{{pauseSub}}</text>
+      <stack class="btn-green btn-pause-resume" onclick="onResume">
+        <text class="btn-text">继续游戏</text>
+      </stack>
+      <stack class="btn-outline btn-pause-restart" onclick="onRestart">
+        <text class="btn-text">重新开始</text>
+      </stack>
+      <stack class="btn-outline btn-pause-home" onclick="onBackHome">
+        <text class="btn-text">返回首页</text>
+      </stack>
+      <text class="ov-hint">返回首页时会自动保存本局进度</text>
+    </stack>
+
+    <stack class="overlay" if="{{showOver}}">
+      <text class="ov-title ov-title-over">游戏结束</text>
+      <text class="ov-sub">{{overSub}}</text>
+      <text class="ov-record" if="{{overNewRecord}}">新纪录！</text>
+      <stack class="btn-green btn-over-again" onclick="onRestart">
+        <text class="btn-text">再来一局</text>
+      </stack>
+      <stack class="btn-outline btn-over-home" onclick="onBackHome">
+        <text class="btn-text">返回首页</text>
+      </stack>
+    </stack>
+  </stack>
+</stack>
